@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ===== Root Colors & Fonts ===== */
+:root {
+  /* Light mode palette */
+  --background: linear-gradient(120deg, #f0f9ff 0%, #e6f7ff 100%);
+  --foreground: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --border-color: rgba(0, 0, 0, 0.1);
+
+  /* Shadows */
+  --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+
+  /* Fonts */
+  --font-sans: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark mode palette */
+    --background: linear-gradient(120deg, #0f172a 0%, #1e293b 100%);
+    --foreground: #f1f5f9;
+    --card-bg: rgba(30, 41, 59, 0.9);
+    --border-color: rgba(255, 255, 255, 0.1);
+
+    /* Dark shadow */
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ===== Body ===== */
+body {
+  background: var(--background);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Card Style ===== */
+.card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Inputs ===== */
+input, select, textarea {
+  background: white;
+  color: black;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #2563eb; /* Tailwind blue-600 */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
+
+/* ===== Placeholder Styling ===== */
+input::placeholder, textarea::placeholder {
+  color: #6b7280; /* Tailwind gray-500 */
+}
+
+/* ===== Buttons ===== */
+button {
+  background: #2563eb;
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1d4ed8; /* Tailwind blue-700 */
+}

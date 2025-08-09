@@ -1,0 +1,14 @@
+# Maven build output
+target/
+
+# Node.js dependencies
+bookdoctor/node_modules/
+
+# Next.js build
+bookdoctor/.next/
+
+# IDE settings
+.idea/
+.vscode/
+bookdoctor/.idea/
+bookdoctor/.vscode/
